@@ -1,7 +1,7 @@
 namespace archive_rar;
 
 import std;
-import .internal.core;
+import .internal.archive_rar_core;
 
 struct RarListing {
     version:        i64 = 0,
@@ -18,7 +18,7 @@ fn rar_diagnostic(rc: i64) -> const u8[:] {
 
 fn list_entries(buf: const u8[:], max_ratio: i64, out: RarListing&) -> i64 {
     out = RarListing { .. };
-    let ver = core::detect_rar_ver(buf);
+    let ver = archive_rar_core::detect_rar_ver(buf);
     if ver == 0 {
         return 1;
     }

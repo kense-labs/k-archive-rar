@@ -1,4 +1,4 @@
-namespace core;
+namespace archive_rar_core;
 
 import std;
 
