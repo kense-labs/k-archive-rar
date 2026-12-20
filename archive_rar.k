@@ -38,7 +38,7 @@ fn list_entries(buf: const u8[:], max_ratio: i64, out: RarListing&) -> i64 {
             return 3;
         }
         let packed = buf[p + 1] as i64;
-        let unpacked = (buf[p + 2] as i64) | ((buf[p + 3] as i64) << 8);
+        let unpacked = (buf[p + 2]) | ((buf[p + 3] as i64) << 8);
         let nlen = buf[p + 4] as i64;
         if packed == 0 || p + 5 + nlen + packed > buf.len {
             return 3;

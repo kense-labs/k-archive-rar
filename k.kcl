@@ -1,6 +1,6 @@
 package {
     name = "archive_rar"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0298 K 只读解包 (数据格式与安全 / 归档与压缩)"

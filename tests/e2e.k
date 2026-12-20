@@ -13,5 +13,17 @@ fn main() {
     bomb[10] = 100;
     let rc_b = archive_rar::list_entries(bomb, 10, lst);
     assert(rc_b == 2 && archive_rar::rar_diagnostic(rc_b) == "compression_ratio_exceeded");
+
+    // Bad magic, RAR4 with end marker, truncated/unknown/zero-packed blocks & diagnostic
+    assert(archive_rar::list_entries("bad", 10, lst) == 1);
+    let rar4_end: u8[12] = [0x52, 0x61, 0x72, 0x21, 0x1a, 0x07, 0x00, 0x7b, 0, 0, 0, 0];
+    assert(archive_rar::list_entries(rar4_end, 10, lst) == 0 && lst.version == 4 && lst.entry_count == 0);
+    let tr_blk: u8[10] = [0x52, 0x61, 0x72, 0x21, 0x1a, 0x07, 0x01, 0x00, 0x74, 1];
+    assert(archive_rar::list_entries(tr_blk, 10, lst) == 3);
+    let bad_t: u8[13] = [0x52, 0x61, 0x72, 0x21, 0x1a, 0x07, 0x01, 0x00, 0x99, 0, 0, 0, 0];
+    assert(archive_rar::list_entries(bad_t, 10, lst) == 3);
+    let zero_p: u8[13] = [0x52, 0x61, 0x72, 0x21, 0x1a, 0x07, 0x01, 0x00, 0x74, 0, 1, 0, 0];
+    assert(archive_rar::list_entries(zero_p, 10, lst) == 3);
+    assert(archive_rar::rar_diagnostic(3) == "truncated_block");
     print("E2E OK");
 }
