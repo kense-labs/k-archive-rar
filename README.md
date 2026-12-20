@@ -1,6 +1,6 @@
 # k-archive-rar
 
-K0298 · 只读解包 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0298 · 只读解包 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RAR4/RAR5 只读归档魔数识别与块链表扫描，列出安全条目并拒绝异常压缩比（防解压炸弹）与越界块。
 
@@ -11,7 +11,7 @@ RAR4/RAR5 只读归档魔数识别与块链表扫描，列出安全条目并拒�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import archive_rar;`：
 
 ```sh
-k add kense-labs/k-archive-rar --version "^0.1.0"
+k add kense-labs/k-archive-rar --version "^0.1.1"
 k lock
 k audit
 ```
