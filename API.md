@@ -3,8 +3,12 @@
 建议导入名为 `archive_rar`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-list_entries(input, options) -> Result
-rar_diagnostic(error) -> Diagnostic
+list_entries(buf: const u8[:], max_ratio: i64, out: RarListing&) -> i64
+find_entry(buf: const u8[:], target_name: const u8[:], max_ratio: i64, out_packed: i64&, out_unpacked: i64&) -> i64
+total_packed(buf: const u8[:], max_ratio: i64, out_packed: i64&) -> i64
+detect_version(buf: const u8[:]) -> i64
+is_rar(buf: const u8[:]) -> bool
+rar_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

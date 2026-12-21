@@ -43,4 +43,13 @@ fn main() {
             }
         }
     }
+    let good: u8[16] = [0x52, 0x61, 0x72, 0x21, 0x1a, 0x07, 0x01, 0x00, 0x74, 2, 10, 0, 1, 97, 1, 2];
+    var pk: i64 = 0;
+    var upk: i64 = 0;
+    let frc = archive_rar::find_entry(good, "a", 10, pk, upk);
+    var tp: i64 = 0;
+    let trc = archive_rar::total_packed(good, 10, tp);
+    let rt_ok = archive_rar::detect_version(good) == 5 && archive_rar::is_rar(good) &&
+                frc == 0 && pk == 2 && upk == 10 && trc == 0 && tp == 2;
+    law(idx, true, frc == 0 && trc == 0, rt_ok);
 }

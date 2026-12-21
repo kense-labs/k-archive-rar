@@ -8,7 +8,7 @@
 
 ## 功能简介
 
-RAR4/RAR5 只读归档魔数识别与块链表扫描，列出安全条目并拒绝异常压缩比（防解压炸弹）与越界块。
+RAR4/RAR5 只读归档魔数识别与块链表扫描（支持 `list_entries`、`find_entry`、`total_packed`、`detect_version`、`is_rar`），列出安全条目并拒绝异常压缩比（防解压炸弹）与越界块。
 
 ## 架构设计
 

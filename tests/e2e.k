@@ -25,5 +25,16 @@ fn main() {
     let zero_p: u8[13] = [0x52, 0x61, 0x72, 0x21, 0x1a, 0x07, 0x01, 0x00, 0x74, 0, 1, 0, 0];
     assert(archive_rar::list_entries(zero_p, 10, lst) == 3);
     assert(archive_rar::rar_diagnostic(3) == "truncated_block");
+
+    // detect_version, is_rar, find_entry, total_packed
+    assert(archive_rar::detect_version(good) == 5 && archive_rar::is_rar(good));
+    assert(archive_rar::detect_version(rar4_end) == 4 && !archive_rar::is_rar("bad"));
+    var pk: i64 = 0;
+    var upk: i64 = 0;
+    assert(archive_rar::find_entry(good, "a", 10, pk, upk) == 0 && pk == 2 && upk == 10);
+    assert(archive_rar::find_entry(good, "z", 10, pk, upk) == 4);
+    assert(archive_rar::rar_diagnostic(4) == "entry_not_found");
+    var tp: i64 = 0;
+    assert(archive_rar::total_packed(good, 10, tp) == 0 && tp == 2);
     print("E2E OK");
 }

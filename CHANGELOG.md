@@ -2,6 +2,16 @@
 
 All notable changes to `k-archive-rar` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- `detect_version` and `is_rar` to inspect RAR4/RAR5 magic signatures.
+- `find_entry` to locate a named entry and retrieve its packed/unpacked sizes.
+- `total_packed` to sum packed bytes across all archive entries.
+
+### Changed
+- Unified the common 6-byte `Rar!\x1a\x07` prefix check in `detect_rar_ver`.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification
