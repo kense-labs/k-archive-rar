@@ -9,14 +9,14 @@ struct RarListing {
     total_unpacked: i64 = 0,
 }
 
-fn rar_diagnostic(rc: i64) -> const u8[:] {
+inline fn rar_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_rar_signature"; }
     if rc == 2 { return "compression_ratio_exceeded"; }
     return "truncated_block";
 }
 
-fn list_entries(buf: const u8[:], max_ratio: i64, out: RarListing&) -> i64 {
+inline fn list_entries(buf: const u8[:], max_ratio: i64, out: RarListing&) -> i64 {
     out = RarListing { .. };
     let ver = archive_rar_core::detect_rar_ver(buf);
     if ver == 0 {
