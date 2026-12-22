@@ -2,7 +2,14 @@
   "scope": "RAR4/RAR5 只读归档魔数识别与块链表扫描，列出安全条目并拒绝异常压缩比（防解压炸弹）与越界块。",
   "domain": "覆盖 RAR4/RAR5 魔数、非法魔数、压缩比上限与块长度越界共 32 组样本。",
   "mutant": [
-    "if unpacked > packed * max_ratio {",
-    "if unpacked > packed * max_ratio + 10000 {"
-  ]
+    "            return 3;\n        }\n        if unpacked > packed * max_ratio {\n            return 2;\n        }\n        entries += 1;",
+    "            return 3;\n        }\n        if unpacked > packed * max_ratio + 10000 {\n            return 2;\n        }\n        entries += 1;"
+  ],
+  "verifiedBounds": {
+    "full": 25,
+    "prefix": 24,
+    "previousFull": 24,
+    "previousSource": "19775352ae251b75b808b0b64f5c405ce88f707e",
+    "preservedRowsSha256": "9aa70c8369810ed3868767565786d9ea2ddaa2004f930bcce432913e6bd75bb1"
+  }
 }
